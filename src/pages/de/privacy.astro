@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTop from '../../components/PageTop.astro';
+import body from '../../content/legal/privacy-body-de.html?raw';
+import meta from '../../content/legal/privacy-meta-de.json';
+
+// The German privacy policy: a translation of ../privacy.astro's text, section by section.
+// The two pages must change together (src/content/legal, the files ending in -de).
+const [introLead, introRest] = meta.intro.split('<br>');
+const lead = introLead.replace(/<\/?strong>/g, '').trim();
+const rest = (introRest ?? '').trim();
+---
+
+<Base
+  lang="de"
+  title="Datenschutzerklärung | PumpToUnlock"
+  description="Was PumpToUnlock sendet, wer es erhält und was auf deinem iPhone bleibt. Die App funktioniert ohne Konto."
+>
+  {/* One word of 20 letters: the soft hyphen lets it break as Datenschutz-erklärung on a phone. */}
+  <PageTop title={'Datenschutz\u00ADerklärung'} sub={meta.updated} />
+  <main class="content wrap">
+    <div class="columns">
+      <nav class="toc" aria-label="Auf dieser Seite">
+        <p class="t-label ink">Auf dieser Seite</p>
+        {meta.toc.map((item) => <a class="t-nav" href={`#section-${item.n}`}>{item.title}</a>)}
+      </nav>
+      <div class="prose">
+        <div class="intro-card">
+          <p class="t-question">{lead}</p>
+          <p class="t-body">{rest}</p>
+        </div>
+        <Fragment set:html={body} />
+      </div>
+    </div>
+  </main>
+</Base>
