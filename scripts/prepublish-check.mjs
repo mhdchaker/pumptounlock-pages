@@ -30,7 +30,7 @@ for (const file of ['privacy-body.html', 'privacy-meta.json']) {
     problems.push(
       `The privacy policy still says PUBLISH-DATE (src/content/legal/${file}). ` +
         'Put in the day it goes live, written like "November 13, 2026". ' +
-        'It goes live together with the app version that contains the Meta SDK, not before.',
+        'It goes live together with the app version the change describes, not before.',
     );
   }
 }
