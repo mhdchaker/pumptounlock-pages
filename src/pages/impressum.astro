@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { site } from '../data/site';
+
+// The Impressum (§ 5 DDG, § 18 Abs. 2 MStV). Its English version is ./legal-notice.astro:
+// the two pages change together. Name, address, phone and VAT ID come from site.provider.
+const p = site.provider;
+---
+
+<Base lang="de" title="Impressum | PumpToUnlock" description="Wer PumpToUnlock anbietet und wie du uns erreichst.">
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="de" href={`${site.url}/impressum/`} />
+    <link rel="alternate" hreflang="en" href={`${site.url}/legal-notice/`} />
+  </Fragment>
+  <PageTop title="Impressum" />
+  <main class="content wrap">
+    <div class="prose">
+      <p lang="en">English version: <a href="/legal-notice/" hreflang="en">Legal notice</a></p>
+
+      <h2>Angaben gemäß §&nbsp;5 DDG</h2>
+      <p>
+        {p.name}<br />
+        {p.street.map((line) => <Fragment>{line}<br /></Fragment>)}
+        {p.city}<br />
+        {p.country.de}
+      </p>
+      <p>{p.name} entwickelt und betreibt die iPhone-App PumpToUnlock und diese Website.</p>
+      <p>Dieses Impressum gilt auch für die Profile von PumpToUnlock in sozialen Netzwerken.</p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+        {
+          p.phone && (
+            <Fragment>
+              <br />
+              Telefon: <a href={`tel:${p.phone.replace(/[^+\d]/g, '')}`}>{p.phone}</a>
+            </Fragment>
+          )
+        }
+      </p>
+
+      {
+        p.vatId && (
+          <Fragment>
+            <h2>Umsatzsteuer-ID</h2>
+            <p>Umsatzsteuer-Identifikationsnummer gemäß §&nbsp;27a Umsatzsteuergesetz: {p.vatId}</p>
+          </Fragment>
+        )
+      }
+
+      <h2>Verantwortlich für den Inhalt nach §&nbsp;18 Abs.&nbsp;2 MStV</h2>
+      <p>
+        {p.name}<br />
+        {p.street.map((line) => <Fragment>{line}<br /></Fragment>)}
+        {p.city}<br />
+        {p.country.de}
+      </p>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </div>
+  </main>
+</Base>
