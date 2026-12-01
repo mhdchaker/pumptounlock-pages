@@ -35,6 +35,13 @@ for (const file of ['privacy-body.html', 'privacy-meta.json']) {
   }
 }
 
+if (/phone:\s*''/.test(site)) {
+  problems.push(
+    'The Impressum has no phone number (src/data/site.ts, provider.phone). German law asks for a second ' +
+      'quick way to reach us besides email. Put in the number the owner gave.',
+  );
+}
+
 if (problems.length) {
   console.error('Not ready to go live:\n- ' + problems.join('\n- '));
   process.exit(1);

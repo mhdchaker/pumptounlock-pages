@@ -38,6 +38,22 @@ export const site = {
     byConfirmed: true,
   },
 
+  // The provider named in the Impressum (/impressum/) and its English version (/legal-notice/).
+  // The address is an address service; flexdienst confirmed on Dec 1, 2026 that it may be used
+  // for PumpToUnlock, including the Impressum, invoices and contracts.
+  provider: {
+    name: 'El Mahdi Chaker',
+    street: ['c/o flexdienst – #11227', 'Kurt-Schumacher-Straße 74'],
+    city: '67663 Kaiserslautern',
+    country: { de: 'Deutschland', en: 'Germany' },
+    // German law asks for a second quick way to reach us besides email, usually a phone number.
+    // Given by the owner on Dec 1, 2026 (+49302239953779). scripts/prepublish-check.mjs stops a
+    // deploy if it is ever empty again.
+    phone: '+49 30 2239953779',
+    // VAT identification number, only if there is one. Empty means the line is left out.
+    vatId: '',
+  },
+
   mockup: {
     name: 'iPhone 15 Pro 3D Mockups',
     url: 'https://www.figma.com/community/file/1303247171848616022/iphone-15-pro-3d-mockups',
@@ -56,6 +72,9 @@ export const footerLinks = [
   ...nav,
   { label: 'Privacy Policy', href: '/privacy/' },
   { label: 'Terms of Use', href: '/terms/' },
+  // Labelled "Impressum" on every page, the word German visitors look for. The page links to
+  // its English version, /legal-notice/.
+  { label: 'Impressum', href: '/impressum/' },
 ];
 
 // Questions used on the home page and on Support.

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { site } from '../data/site';
+
+// The English version of the Impressum (./impressum.astro): the two pages change together.
+// Name, address, phone and VAT ID come from site.provider.
+const p = site.provider;
+---
+
+<Base title="Legal notice | PumpToUnlock" description="Who provides PumpToUnlock and how to reach us.">
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="de" href={`${site.url}/impressum/`} />
+    <link rel="alternate" hreflang="en" href={`${site.url}/legal-notice/`} />
+  </Fragment>
+  <PageTop title="Legal notice" />
+  <main class="content wrap">
+    <div class="prose">
+      <p lang="de">Auf Deutsch: <a href="/impressum/" hreflang="de">Impressum</a></p>
+      <p>This is the English version of our Impressum, the provider information German law asks for.</p>
+
+      <h2>Provider under §&nbsp;5 of the German Digital Services Act (DDG)</h2>
+      <p>
+        {p.name}<br />
+        {p.street.map((line) => <Fragment>{line}<br /></Fragment>)}
+        {p.city}<br />
+        {p.country.en}
+      </p>
+      <p>{p.name} makes and runs the iPhone app PumpToUnlock and this website.</p>
+      <p>This notice also covers PumpToUnlock’s profiles on social networks.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+        {
+          p.phone && (
+            <Fragment>
+              <br />
+              Phone: <a href={`tel:${p.phone.replace(/[^+\d]/g, '')}`}>{p.phone}</a>
+            </Fragment>
+          )
+        }
+      </p>
+
+      {
+        p.vatId && (
+          <Fragment>
+            <h2>VAT ID</h2>
+            <p>VAT identification number under §&nbsp;27a of the German VAT Act: {p.vatId}</p>
+          </Fragment>
+        )
+      }
+
+      <h2>Responsible for the content under §&nbsp;18(2) of the German Interstate Media Treaty (MStV)</h2>
+      <p>
+        {p.name}<br />
+        {p.street.map((line) => <Fragment>{line}<br /></Fragment>)}
+        {p.city}<br />
+        {p.country.en}
+      </p>
+
+      <h2>Consumer dispute resolution</h2>
+      <p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+    </div>
+  </main>
+</Base>
