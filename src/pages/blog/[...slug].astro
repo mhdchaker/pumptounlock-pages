@@ -15,6 +15,14 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const url = new URL(`/blog/${post.id}/`, site.url).href;
+const { image, imageDetails } = post.data;
+const imageUrl = image && new URL(image, site.url).href;
+const socialImage = imageDetails && {
+  ...imageDetails.share,
+  src: new URL(imageDetails.share.src, site.url).href,
+  alt: imageDetails.alt,
+};
+const credit = imageDetails?.credit;
 
 const jsonLd = [
   {
@@ -28,7 +36,11 @@ const jsonLd = [
       ? { dateModified: post.data.factsChecked.toISOString() }
       : {}),
     mainEntityOfPage: url,
-    ...(post.data.image ? { image: new URL(post.data.image, site.url).href } : {}),
+    ...(imageUrl && {
+      image: imageDetails
+        ? [imageUrl, ...imageDetails.variants.map((path: string) => new URL(path, site.url).href)]
+        : imageUrl,
+    }),
     // The search data names an author only for a real person or the app (see site.blogAuthor).
     ...(site.blogAuthor.decided && site.blogAuthor.kind !== 'none' && post.data.author
       ? {
@@ -40,10 +52,25 @@ const jsonLd = [
       : {}),
     publisher: { '@type': 'Organization', name: site.name, url: site.url },
   },
+  ...(imageUrl && credit ? [{
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    contentUrl: imageUrl,
+    creditText: credit.text,
+    license: credit.license,
+    acquireLicensePage: credit.source,
+  }] : []),
 ];
 ---
 
-<Base title={`${post.data.title} | PumpToUnlock`} description={post.data.description} type="article" jsonLd={jsonLd}>
+<Base
+  title={`${post.data.title} | PumpToUnlock`}
+  description={post.data.description}
+  type="article"
+  noindex={post.data.draft}
+  jsonLd={jsonLd}
+  socialImage={socialImage}
+>
   <PageTop
     title={post.data.title}
     byline={`By ${post.data.author}`}

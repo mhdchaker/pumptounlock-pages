@@ -20,6 +20,12 @@ const blog = defineCollection({
     author: z.string().default('Lisa Perlmann'),
     // The article's main picture (a path under /img/blog/), for search engines.
     image: z.string().optional(),
+    imageDetails: z.object({
+      alt: z.string().min(1),
+      variants: z.array(z.string()),
+      share: z.object({ src: z.string(), width: z.number().int().positive(), height: z.number().int().positive() }),
+      credit: z.object({ text: z.string(), source: z.url(), license: z.url() }).optional(),
+    }).optional(),
   }),
 });
 
