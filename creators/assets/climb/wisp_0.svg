@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="98" height="42" viewBox="0 0 98 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cloud / wisp" opacity="0.35">
+<path id="Puff" d="M39.9004 0C46.641 0.000107875 52.6635 2.77646 56.6436 7.13184C58.9966 6.14974 61.6261 5.59961 64.4004 5.59961C72.0231 5.59975 78.5501 9.74632 81.2598 15.6279C82.1459 15.4785 83.0622 15.4004 84 15.4004C91.7319 15.4004 97.9999 20.7277 98 27.2998C98 32.439 94.1671 36.8165 88.7988 38.4814C87.7596 38.942 86.6103 39.2001 85.4004 39.2002H15.4004C14.0435 39.2002 12.7624 38.876 11.6279 38.3047C4.82474 36.3787 0.000222496 31.552 0 25.9004C0 18.555 8.14861 12.5996 18.2002 12.5996C18.6744 12.5996 19.1443 12.6126 19.6094 12.6387C22.7181 5.25064 30.6302 0 39.9004 0Z" fill="url(#paint0_linear_0_1014)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1014" x1="49" y1="0" x2="49" y2="39.2" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#EDEBFF"/>
+</linearGradient>
+</defs>
+</svg>

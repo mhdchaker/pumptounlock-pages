@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="393" height="300" viewBox="0 0 393 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ridge / near" clip-path="url(#clip0_0_431)">
+<path id="Vector" d="M0 70C40 40 80 20 120 30C160 40 190 80 240 64C290 48 330 10 393 26V300H0V70Z" fill="url(#paint0_linear_0_431)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_431" x1="196.5" y1="22.1479" x2="196.5" y2="300" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDD4FF"/>
+<stop offset="1" stop-color="#F8F4FF" stop-opacity="0.2"/>
+</linearGradient>
+<clipPath id="clip0_0_431">
+<rect width="393" height="300" fill="white"/>
+</clipPath>
+</defs>
+</svg>
