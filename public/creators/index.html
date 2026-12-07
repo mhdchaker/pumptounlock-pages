@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A short guide for creators that shows each part of PumpToUnlock in a clip, in English and German.">
+<meta property="og:title" content="How PumpToUnlock works">
+<meta property="og:description" content="A short guide for creators that shows each part of PumpToUnlock in a clip, in English and German.">
+<meta property="og:image" content="https://pumptounlock.com/creators/video/poster-en.jpg">
+<meta property="og:url" content="https://pumptounlock.com/creators/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>PumpToUnlock creator guide</title>
+<style>
+/* VOICE everyday: a friendly product guide for creators, in the app's own look
+   IDEA a guided tour of the app: each part plays on a phone beside one plain line
+   PICTURE the tour video at the top, then a phone per section playing the real screen
+   COLOUR the app's ground #F8F9FB, ink #1F2937, white cards, violet #7448F0 for what can be tapped
+   TYPE the system font (SF Pro on Apple devices), as in the app
+   LAYOUT laptop: title and switch left, video right; sections alternate copy and phone; phone: one column */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F8F9FB,#0F1115);--card:light-dark(#FFFFFF,#181B22);--ink:light-dark(#1F2937,#F3F4F6);
+  --muted:light-dark(#4B5563,#B6BCC8);--line:light-dark(#E5E7EB,#2A2F3A);--violet:light-dark(#7448F0,#B39DFF);
+  --violet-ink:light-dark(#5C38CC,#C7B6FF);--soft:light-dark(#EFEAFF,#221D36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(36px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,5vw,64px))}
+.hero{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) 340px}}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650;font-size:17px;margin-bottom:22px}
+.brand img{width:40px;height:40px;border-radius:10px;display:block}
+h1{font-size:clamp(36px,5.2vw,54px);line-height:1.05;letter-spacing:-.025em;margin:0 0 16px;font-weight:750;text-wrap:balance}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--muted);margin:0 0 26px;max-width:34em}
+.lang{display:inline-flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);gap:4px}
+.lang button{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--violet);color:#fff}
+:root[data-theme=dark] .lang button[aria-pressed=true]{color:#120F29}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lang button[aria-pressed=true]{color:#120F29}}
+.lang button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.note{margin:26px 0 0;padding:14px 18px;border-radius:16px;background:var(--soft);color:var(--ink);font-size:16px;max-width:34em}
+.film{margin:0;justify-self:center;width:min(340px,100%)}
+.film video{display:block;width:100%;aspect-ratio:9/16;border-radius:28px;background:#fff;box-shadow:0 18px 40px rgba(17,24,39,.12)}
+.film figcaption{font-size:15px;color:var(--muted);text-align:center;margin-top:12px}
+.part{border-top:1px solid var(--line)}
+.row{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:860px){.row{grid-template-columns:minmax(0,1fr) 320px}.row.flip{grid-template-columns:320px minmax(0,1fr)}.row.flip .copy{order:2}}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:720;text-wrap:balance}
+.copy p{margin:0;max-width:30em;color:var(--muted);font-size:18px}
+.copy p+p{margin-top:12px}
+.copy .extra{font-size:16px}
+.shot{justify-self:center;width:min(300px,78vw);aspect-ratio:331/696;position:relative}
+.shot .stage{position:absolute;left:0;top:0;width:331px;height:696px;transform-origin:0 0}
+:root[data-theme=dark] .shot .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.16)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .shot .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.16)!important}}
+.plans .grid{display:grid;gap:18px;margin-top:26px}
+@media(min-width:720px){.plans .grid{grid-template-columns:1fr 1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.plan h3{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+.plan ul{margin:0;padding-left:20px}
+.plan li{margin:6px 0}
+.plan.elite h3{color:var(--violet-ink)}
+.say{margin:20px 0 0;color:var(--muted);font-size:16px;max-width:40em}
+.foot{padding-block:28px 40px;border-top:1px solid var(--line)}
+.credit{margin:0;font-size:13px;color:var(--muted)}
+.credit a{color:inherit}
+@media(prefers-reduced-motion:reduce){.film video{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap hero">
+    <div>
+      <div class="brand"><img src="assets/brand/app_logo.png" alt=""> PumpToUnlock</div>
+      <h1 data-k="h1">How PumpToUnlock works</h1>
+      <p class="lede" data-k="lede">A short guide for creators. Each part of the app plays as a clip, so you know what you’re filming.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" id="lang-de" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+      <p class="note" data-k="note">Before you film, download the app first, then tap the code link from our mail to get Elite.</p>
+    </div>
+    <figure class="film">
+      <video id="tour" controls playsinline preload="metadata" poster="video/poster-en.jpg">
+        <source id="tour-src" src="video/creator-guide-en.mp4" type="video/mp4">
+      </video>
+      <figcaption data-k="film">The whole tour takes about a minute and has music.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="band part"><div class="wrap row">
+    <div class="copy"><h2 data-k="s1h">Push-ups pay for minutes</h2>
+      <p data-k="s1p">The camera counts every push-up, and each session adds minutes to your scroll bank. Intensity sets how many push-ups a minute costs.</p></div>
+    <div class="shot" data-scenes="count,reward"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row flip">
+    <div class="copy"><h2 data-k="s2h">A locked app</h2>
+      <p data-k="s2p">Opening a blocked app shows this lock screen. With minutes in your bank, Use 5 min opens it. With none, Start push-ups takes you to the camera.</p></div>
+    <div class="shot" data-scenes="lock,spend"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row">
+    <div class="copy"><h2 data-k="s3h">Home</h2>
+      <p data-k="s3p">Your scroll bank, today’s push-ups and minutes, and the lane to your daily goal. The kettlebell moves along it with every push-up.</p></div>
+    <div class="shot" data-scenes="home"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row flip">
+    <div class="copy"><h2 data-k="s4h">Your daily goal</h2>
+      <p data-k="s4p">Pick how many push-ups you want to do a day, from 10 to 1,000. You set it during setup, in Settings › Daily goal, or with the flag on the Journey.</p></div>
+    <div class="shot" data-scenes="dial"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row">
+    <div class="copy"><h2 data-k="s5h">The Journey</h2>
+      <p data-k="s5p">12 badges for push-ups in one day, from Rookie at 10 to Emperor at 1,000. All your sessions that day count together.</p></div>
+    <div class="shot" data-scenes="climb"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row flip">
+    <div class="copy"><h2 data-k="s6h">The dot and the flag</h2>
+      <p data-k="s6p">The dot climbs with today’s push-ups and starts again at midnight, and your badges stay. The flag stands on the badge that matches your daily goal. Change the goal and the flag moves with it.</p>
+      <p class="extra" data-k="s6x">A goal between two badges, like 40, becomes a step of its own.</p></div>
+    <div class="shot" data-scenes="dot,flag"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row">
+    <div class="copy"><h2 data-k="s7h">Earning a badge</h2>
+      <p data-k="s7p">Reach a badge’s number in one day and the badge is yours. Tap any badge you earned to share it as a picture.</p></div>
+    <div class="shot" data-scenes="badge"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row flip">
+    <div class="copy"><h2 data-k="s8h">Close to the goal</h2>
+      <p data-k="s8p">After a session the app shows how many push-ups are left. Close to your goal, or with Elite to your next badge, after 4 pm, the count also stays on your Lock Screen until midnight.</p></div>
+    <div class="shot" data-still="almost-there-lock"></div>
+  </div></section>
+
+  <section class="band part"><div class="wrap row">
+    <div class="copy"><h2 data-k="s9h">Widgets and Insights</h2>
+      <p data-k="s9p">Widgets on your Home Screen and Lock Screen show your daily goal, your next badge or your scroll bank. Insights, part of Elite, shows your screen time and the apps that take the most.</p></div>
+    <div class="shot" data-still="widget-home"></div>
+  </div></section>
+
+  <section class="band part plans"><div class="wrap">
+    <h2 data-k="s10h">What’s free and what’s Elite</h2>
+    <div class="grid">
+      <div class="plan"><h3 data-k="freeh">Free</h3><ul>
+        <li data-k="f1">Locking 2 apps with push-ups</li>
+        <li data-k="f2">Earning and spending minutes</li>
+        <li data-k="f3">Home, the daily goal and the widgets</li>
+        <li data-k="f4">Rookie and Squire on the Journey</li>
+        <li data-k="f5">No ads</li></ul></div>
+      <div class="plan elite"><h3>Elite</h3><ul>
+        <li data-k="e1">All 12 badges, up to Emperor</li>
+        <li data-k="e2">Insights</li>
+        <li data-k="e3">More than 2 apps, and whole categories</li>
+        <li data-k="e4">Reminders about your next badge</li></ul></div>
+    </div>
+    <p class="say" data-k="say">On camera, please don’t name prices or trial lengths, and don’t say the whole Journey is free.</p>
+  </div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <p class="credit" data-k="credit">Music: “No Copyright Instrumental” by sub_clair on Pixabay.</p>
+</div></footer>
+
+<script src="scenes.js"></script>
+<script src="scenes-loop.js"></script>
+<script src="scenes-climb.js"></script>
+<script src="scenes-badge.js"></script>
+<script src="sequence.js"></script>
+<script>
+{
+  const T = {
+    de: {
+      h1: 'So funktioniert PumpToUnlock',
+      lede: 'Eine kurze Anleitung für Creator. Jeder Teil der App läuft als Clip, damit du weißt, was du filmst.',
+      note: 'Lade vor dem Filmen zuerst die App herunter und tippe dann auf den Code-Link aus unserer Mail, um Elite zu bekommen.',
+      film: 'Die ganze Tour dauert etwa eine Minute, mit Musik.',
+      s1h: 'Liegestütze bringen Minuten',
+      s1p: 'Die Kamera zählt jeden Liegestütz, und jedes Training bringt Minuten auf dein Scroll-Konto. Die Intensität legt fest, wie viele Liegestütze eine Minute kostet.',
+      s2h: 'Eine gesperrte App',
+      s2p: 'Öffnest du eine gesperrte App, kommt dieser Sperrbildschirm. Mit Minuten auf dem Konto öffnet „5 Min. nutzen“ die App. Ohne Minuten führt „Jetzt starten“ zur Kamera.',
+      s3h: 'Start',
+      s3p: 'Dein Scroll-Konto, die Liegestütze und Minuten von heute und die Bahn zu deinem Tagesziel. Die Kettlebell rückt mit jedem Liegestütz weiter.',
+      s4h: 'Dein Tagesziel',
+      s4p: 'Wähle, wie viele Liegestütze du am Tag machen willst, von 10 bis 1.000. Du legst es beim Einrichten fest, unter Einstellungen › Tagesziel oder mit der Flagge im Aufstieg.',
+      s5h: 'Der Aufstieg',
+      s5p: '12 Abzeichen für Liegestütze an einem Tag, vom Neuling bei 10 bis zum Kaiser bei 1.000. Alle Trainings des Tages zählen zusammen.',
+      s6h: 'Der Punkt und die Flagge',
+      s6p: 'Der Punkt steigt mit deinen Liegestützen von heute und startet um Mitternacht neu, deine Abzeichen bleiben. Die Flagge steht auf dem Abzeichen, das zu deinem Tagesziel passt. Änderst du das Ziel, wandert die Flagge mit.',
+      s6x: 'Ein Ziel zwischen zwei Abzeichen, etwa 40, wird ein eigener Schritt.',
+      s7h: 'Ein Abzeichen holen',
+      s7p: 'Schaffst du die Zahl eines Abzeichens an einem Tag, gehört es dir. Tippe auf ein geschafftes Abzeichen, um es als Bild zu teilen.',
+      s8h: 'Kurz vor dem Ziel',
+      s8p: 'Nach einem Training zeigt die App, wie viele Liegestütze noch fehlen. Bist du nach 16 Uhr kurz vor deinem Tagesziel, mit Elite vor dem nächsten Abzeichen, bleibt die Zahl bis Mitternacht auf deinem Sperrbildschirm.',
+      s9h: 'Widgets und Statistik',
+      s9p: 'Widgets auf dem Home-Bildschirm und dem Sperrbildschirm zeigen dein Tagesziel, dein nächstes Abzeichen oder dein Scroll-Konto. Die Statistik, ein Teil von Elite, zeigt deine Bildschirmzeit und die Apps, die am meisten Zeit nehmen.',
+      s10h: 'Was kostenlos ist und was Elite',
+      freeh: 'Kostenlos',
+      f1: '2 Apps mit Liegestützen sperren', f2: 'Minuten verdienen und nutzen', f3: 'Start, das Tagesziel und die Widgets',
+      f4: 'Neuling und Knappe im Aufstieg', f5: 'Keine Werbung',
+      e1: 'Alle 12 Abzeichen, bis zum Kaiser', e2: 'Statistik', e3: 'Mehr als 2 Apps und ganze Kategorien', e4: 'Erinnerungen an dein nächstes Abzeichen',
+      say: 'Bitte nenn vor der Kamera keine Preise oder Testzeiträume und sag nicht, dass der ganze Aufstieg kostenlos ist.',
+      credit: 'Musik: „No Copyright Instrumental“ von sub_clair auf Pixabay.',
+    },
+  };
+  const EN = {};
+  document.querySelectorAll('[data-k]').forEach((e) => { EN[e.dataset.k] = e.textContent; });
+  T.en = EN;
+
+  const still = (name) => ({
+    dur: 1,
+    build(stage, lang, opts) {
+      const P = GUIDE.parts.phone(stage, opts.x, opts.y, opts.scale);
+      GUIDE.util.img(P.screen, `stills/${name}-${lang}.jpg`, 0, 0, 393, 852);
+      return () => {};
+    },
+  });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const shots = [...document.querySelectorAll('.shot')];
+  let lang = 'en';
+
+  function mount(shot) {
+    shot.innerHTML = '';
+    const stage = GUIDE.util.el('div', '', shot);
+    stage.className = 'stage';
+    const opts = { x: 0, y: 0, scale: 0.795, captions: false };
+    let scene;
+    if (shot.dataset.still) scene = still(shot.dataset.still);
+    else {
+      const names = shot.dataset.scenes.split(',').filter((n) => GUIDE.scenes[n]);
+      if (!names.length) return;
+      scene = names.length === 1 ? { dur: (GUIDE.ORDER.find((o) => o[0] === names[0]) || [0, GUIDE.scenes[names[0]].dur])[1], build: (s) => GUIDE.scenes[names[0]].build(s, lang, opts) } : GUIDE.chain(names, lang, opts);
+    }
+    shot._render = scene.build(stage, lang, opts);
+    shot._dur = scene.dur;
+    shot._t0 = performance.now();
+    fit(shot);
+    shot._render(reduce.matches ? Math.max(0, scene.dur - 0.05) : 0);
+  }
+  function fit(shot) {
+    const st = shot.querySelector('.stage');
+    if (st) st.style.transform = `scale(${shot.clientWidth / 331})`;
+  }
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
+  shots.forEach((s) => ro.observe(s));
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { seen.add(e.target); e.target._t0 = performance.now(); } else seen.delete(e.target);
+  }), { rootMargin: '80px' });
+  shots.forEach((s) => io.observe(s));
+
+  function frame(now) {
+    if (!reduce.matches) {
+      for (const s of seen) if (s._render && s._dur > 1) s._render(((now - s._t0) / 1000) % s._dur);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function setLang(next, remember) {
+    lang = next === 'de' ? 'de' : 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-k]').forEach((e) => { const v = T[lang][e.dataset.k]; if (v != null) e.textContent = v; });
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    const v = document.getElementById('tour');
+    const src = document.getElementById('tour-src');
+    const file = `video/creator-guide-${lang}.mp4`;
+    if (!src.getAttribute('src').endsWith(file)) {
+      v.pause();
+      src.setAttribute('src', file);
+      v.setAttribute('poster', `video/poster-${lang}.jpg`);
+      v.load();
+    }
+    shots.forEach(mount);
+    if (remember) {
+      try { localStorage.setItem('guide-lang', lang); } catch (e) {}
+      try { if (location.hash !== '#' + lang) history.replaceState(null, '', '#' + lang); } catch (e) {}
+    }
+  }
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+  addEventListener('hashchange', () => { if (/^#(en|de)$/.test(location.hash)) setLang(location.hash.slice(1), false); });
+
+  let start = 'en';
+  if (/^#(en|de)$/.test(location.hash)) start = location.hash.slice(1);
+  else {
+    try { const s = localStorage.getItem('guide-lang'); if (s) start = s; else if ((navigator.language || '').toLowerCase().startsWith('de')) start = 'de'; } catch (e) { if ((navigator.language || '').toLowerCase().startsWith('de')) start = 'de'; }
+  }
+  setLang(start, false);
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
