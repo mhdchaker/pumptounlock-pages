@@ -20,7 +20,7 @@ const sub = 'Notes on screen time, push-ups and how the app works.';
             <time class="entry__date t-small" datetime={post.data.date.toISOString().slice(0, 10)}>
               {shortDate(post.data.date)}
             </time>
-            <div class="entry__words">
+            <div class="entry__words" lang={post.data.lang}>
               <h2 class="t-title">
                 <a class="entry__link" href={`/blog/${post.id}/`}>
                   {post.data.title}
