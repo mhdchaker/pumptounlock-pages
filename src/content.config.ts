@@ -7,6 +7,7 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    lang: z.enum(['en', 'de']).default('en'),
     // One line under the title in the blog list, also used for search engines.
     description: z.string(),
     // Shorter line for the blog list. Without it the description is used.
