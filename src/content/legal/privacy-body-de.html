@@ -7,7 +7,7 @@
 <li>Wir werben für PumpToUnlock auf Facebook, Instagram und TikTok. Um diese Werbung zu messen, teilt die App Meta und TikTok mit, wann sie installiert und geöffnet wird. Die Werbe-ID deines iPhones, mit der sie deine Nutzung der App einer Anzeige zuordnen können, die du gesehen hast, wird nur gesendet, wenn du es erlaubst, sobald dein iPhone fragt. In Europa wird nichts an Meta oder TikTok gesendet, bevor du es erlaubst.</li>
 <li>Bilder der Kamera verlassen dein iPhone nie.</li>
 <li>Wir können nicht sehen, welche Apps du sperrst oder wie lange du sie nutzt.</li>
-<li>Die App sendet Nutzungsdaten, Liegestütz-Zahlen und Kaufdaten an die Dienstleister, die in Abschnitt 4 genannt sind, unter einer zufälligen ID.</li>
+<li>Die App sendet Nutzungsdaten, Liegestütz-Zahlen, Kaufdaten und dein Feedback an die Dienstleister, die in Abschnitt 4 genannt sind, unter einer zufälligen ID.</li>
 </ul>
 <h2 id="section-3">3. Deine zufällige ID</h2>
 <p>Wenn du die App zum ersten Mal öffnest, erhält sie zufällige IDs für diese Installation: eine für unsere Datenbank und unsere Nutzungsanalyse und eine von unserem Dienstleister für Käufe. Eine ID sieht aus wie 3f2a9c1e-7b4d und sagt nichts darüber, wer du bist. Unser Dienstleister für Käufe erhält außerdem Apples Anbieter-ID für dein iPhone. Das ist eine ID, die Apple den Apps eines Entwicklers auf einem Gerät gibt. Sie ist nicht die Werbe-ID. Die Software von Meta und die von TikTok in der App erzeugen jeweils eine weitere zufällige ID für diese Installation. Wenn du Tracking erlaubst (Abschnitt 4), erhält unser Dienstleister für Käufe auch die Werbe-ID deines iPhones.</p>
@@ -18,8 +18,9 @@
 <ul>
 <li>Welche Bildschirme du öffnest und wie lange du dort bleibst, und wann du die App öffnest und schließt.</li>
 <li>Was du in der App tust, zum Beispiel welche Schritte der Einrichtung du abschließt, welche Liegestütz-Einheiten du beginnst und beendest, Änderungen an deinen gesperrten Apps, die Minuten, die du verbrauchst, die Abzeichen, die du verdienst oder teilst, die Erinnerungen, die du einschaltest, was du auf der Seite mit den Angeboten antippst, und ob du Kamera, Zugriff auf die Bildschirmzeit und Tracking erlaubst, wenn dein iPhone fragt.</li>
-<li>Die Zahlen, die zu diesen Aktionen gehören: gezählte Liegestütze, verdiente Minuten, Dauer der Einheit, deine Intensität, die Minuten auf deinem Scroll-Konto und wie viele Apps und Kategorien du sperrst. Welche Apps es sind, wird nie gesendet.</li>
-<li>Wie gut der Liegestütz-Zähler dich in einer Einheit sehen konnte: wie lange er das Bild nicht nutzen konnte und warum (niemand im Bild, Arme nicht im Bild, zu weit weg, iPhone schräg), wie hell das Bild war und wie viele Bewegungen er nicht gezählt hat. Diese Zahlen werden auf deinem iPhone berechnet; das Bild selbst verlässt es nie.</li>
+<li>Deine Antworten, wenn die App fragt, wie es dir mit ihr geht: Ja oder Nicht wirklich, und die Gründe, die du auswählst.</li>
+<li>Die Zahlen, die zu diesen Aktionen gehören: gezählte Liegestütze, verdiente Minuten, Dauer der Einheit, deine Intensität, die Minuten auf deinem Scroll-Konto, dein Tagesziel und das höhere Ziel, das die App dir anbietet, sobald du es erreichst, und wie viele Apps und Kategorien du sperrst. Welche Apps es sind, wird nie gesendet.</li>
+<li>Wie gut der Liegestütz-Zähler dich in einer Einheit sehen konnte: wie lange er das Bild nicht nutzen konnte und warum (niemand im Bild, Schultern nicht deutlich im Bild, Arme nicht im Bild, zu weit weg, iPhone schräg), wie sicher er war, wo deine Arme sind, wie hell das Bild war, wie viele Bewegungen er nicht gezählt hat und wie viele der gezählten Liegestütze sehr schnell waren. Diese Zahlen werden auf deinem iPhone berechnet; das Bild selbst verlässt es nie.</li>
 <li>Käufe: das Angebot, das du gewählt hast, sein Preis und die Währung, und spätere Änderungen wie eine Verlängerung oder eine Kündigung.</li>
 <li>Dein iPhone-Modell, die iOS-Version, die App-Version, die Bildschirmgröße, ob du im WLAN bist, und die Sprache, auf die die App eingestellt ist.</li>
 <li>Deinen ungefähren Standort: Stadt, Region und Land. Mixpanel leitet ihn aus der IP-Adresse deiner Verbindung ab und speichert die IP-Adresse selbst nicht.</li>
@@ -30,9 +31,10 @@
 <ul>
 <li>Nach jeder Liegestütz-Einheit: die Zahl der Liegestütze, die verdienten Minuten und den Zeitpunkt der Einheit.</li>
 <li>Deine Intensität und die Minuten auf deinem Scroll-Konto.</li>
+<li>Wenn du im Feedback-Formular einen Kommentar schreibst: den Kommentar und die Gründe, die du ausgewählt hast. Gib nichts Persönliches ein.</li>
 </ul>
 <p>Der Anmeldedienst von Supabase zeichnet außerdem die IP-Adresse auf, von der aus sich dein iPhone verbunden hat.</p>
-<p>Wir nutzen das, um eine Kopie deiner Einstellungen aufzubewahren und Gesamtzahlen zu sehen, zum Beispiel wie viele Liegestütze mit der App gemacht werden. Diese Daten bleiben, bis wir sie löschen. Eine automatische Löschung gibt es nicht.</p>
+<p>Wir nutzen das, um eine Kopie deiner Einstellungen aufzubewahren, um Gesamtzahlen zu sehen, zum Beispiel wie viele Liegestütze mit der App gemacht werden, und um aus deinen Kommentaren zu lernen, was besser sein sollte. Diese Daten bleiben, bis wir sie löschen. Eine automatische Löschung gibt es nicht.</p>
 <h3>Probezeiten und Käufe: RevenueCat</h3>
 <p>RevenueCat, Inc. in den USA verwaltet für uns Probezeiten und Käufe. Die App sendet:</p>
 <ul>
@@ -80,14 +82,14 @@
 <li><strong>Ein Standbild für jedes Abzeichen.</strong> Wenn du ein Abzeichen zum ersten Mal erreichst, behält die App ein Standbild der Kamera für dein Abzeichen-Bild. Es bleibt im Speicher der App auf deinem iPhone und in deinem eigenen iPhone-Backup, falls du eines nutzt. Es verlässt dein iPhone nur, wenn du es selbst teilst.</li>
 <li><strong>Ein Foto, das du für ein Abzeichen-Bild auswählst.</strong> Es bleibt auf deinem iPhone, bis du es teilst.</li>
 <li><strong>Die Apps, die du sperrst, und deine Bildschirmzeit-Daten.</strong> Apples Bildschirmzeit-System verwaltet deine Auswahl über geschützte Tokens, und die Bildschirmzeit-Werte in der Statistik werden auf deinem iPhone berechnet. Wir können nicht sehen, welche Apps du sperrst oder nutzt oder wie lange.</li>
-<li><strong>Deine Antworten aus der Einrichtung und deine Erinnerungen.</strong> Deine Ziele und deine Schätzung deiner täglichen Handyzeit bleiben auf deinem iPhone. Erinnerungen werden auf deinem iPhone geplant. Wir senden keine Push-Mitteilungen von einem Server.</li>
+<li><strong>Deine Antworten aus der Einrichtung und deine Erinnerungen.</strong> Deine Antwort auf „Was willst du zurückgewinnen?“ und deine Schätzung deiner täglichen Handyzeit bleiben auf deinem iPhone. Dein Tagesziel kann es verlassen, wie Abschnitt 4 beschreibt. Erinnerungen werden auf deinem iPhone geplant. Wir senden keine Push-Mitteilungen von einem Server.</li>
 </ul>
 <p>Wenn du die App löschst, wird all das entfernt.</p>
 <h2 id="section-6">6. Rechtsgrundlagen und Übermittlungen</h2>
 <p>Wenn du in der Europäischen Union oder im Vereinigten Königreich bist, sind das die Rechtsgrundlagen nach der DSGVO:</p>
 <ul>
 <li>Deine Einstellungen aufzubewahren und Probezeiten und Käufe abzuwickeln ist nötig, um die App bereitzustellen (Art. 6 Abs. 1 lit. b).</li>
-<li>Nutzungsanalyse und Diagnose beruhen auf unserem berechtigten Interesse, zu wissen, ob die App funktioniert und wie sie genutzt wird (Art. 6 Abs. 1 lit. f). Du kannst jederzeit widersprechen, indem du uns schreibst.</li>
+<li>Nutzungsanalyse, Diagnose und dein Feedback beruhen auf unserem berechtigten Interesse, zu wissen, ob die App funktioniert und wie sie genutzt wird (Art. 6 Abs. 1 lit. f). Du kannst jederzeit widersprechen, indem du uns schreibst.</li>
 <li>Deine Werbe-ID zu senden und Probezeiten und Käufe an Meta und TikTok zu melden, geschieht nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a). Du gibst sie, indem du „Erlauben“ wählst, und du kannst sie jederzeit in den Einstellungen deines iPhones widerrufen.</li>
 </ul>
 <p>Mixpanel, RevenueCat, Google und Meta verarbeiten Daten in den USA. TikTok verarbeitet Daten in den Ländern, die in seiner Datenschutzerklärung genannt sind, darunter Länder außerhalb Europas. Diese Übermittlungen stützen sich auf das EU-US Data Privacy Framework oder auf die Standardvertragsklauseln der EU.</p>
@@ -104,5 +106,7 @@
 <p>Wir fragen niemanden nach dem Alter, und die App behandelt Daten für alle gleich. Wenn du für ein Kind sorgeberechtigt bist und eine Frage zu seinen Daten hast, schreib uns.</p>
 <h2 id="section-9">9. Änderungen dieser Erklärung</h2>
 <p>Wir aktualisieren diese Erklärung, wenn sich ändert, was die App tut. Das Datum oben zeigt die neueste Fassung.</p>
+<p>PUBLISH-DATE: Unsere Nutzungsanalyse erhält jetzt auch dein Tagesziel, wenn die App anbietet, es zu erhöhen, und Zahlen dazu, wie gut der Liegestütz-Zähler dich in einer Einheit sehen konnte. Abschnitt 4 führt sie auf. Das Kamerabild selbst verlässt dein iPhone nie.</p>
+<p>30. November 2026: Die App fragt jetzt, wie es dir mit ihr geht, und sie hat ein Feedback-Formular. Abschnitt 4 führt auf, was gesendet wird, wenn du antwortest oder einen Kommentar schreibst.</p>
 <p>18. November 2026: Wir werben jetzt auf Facebook, Instagram und TikTok. Abschnitt 4 führt auf, was die App an Meta und TikTok sendet, um diese Werbung zu messen, und welche Wahl du hast. Unsere Nutzungsanalyse erhält jetzt auch die Sprache, auf die die App eingestellt ist, und ob du Kamera und Tracking erlaubst, wenn dein iPhone fragt.</p>
 <p>13. November 2026: Diese Erklärung führt jetzt die Dienste für Nutzungsanalyse, Datenbank und Käufe auf, die die App nutzt. Frühere Fassungen haben sie nicht erwähnt.</p>
