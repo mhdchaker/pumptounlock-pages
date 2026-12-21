@@ -77,6 +77,12 @@ export const footerLinks = [
   { label: 'Impressum', href: '/impressum/' },
 ];
 
+// Our profiles, shown at the bottom of every page. They open in a new tab.
+export const socialLinks = [
+  { label: 'TikTok', href: 'https://www.tiktok.com/@pumptounlock' },
+  { label: 'Instagram', href: 'https://instagram.com/pumptounlock' },
+];
+
 // Questions used on the home page and on Support.
 export const faq = {
   account: {
