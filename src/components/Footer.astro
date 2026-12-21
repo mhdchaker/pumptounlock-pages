@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import LanguageButton from './LanguageButton.astro';
-import { footerLinks, site } from '../data/site';
+import { footerLinks, site, socialLinks } from '../data/site';
 import { getPosts } from '../data/posts';
 
 const hasPosts = (await getPosts()).length > 0;
@@ -24,7 +24,12 @@ const year = new Date().getFullYear();
   <div class="footer__rule"></div>
   <div class="footer__legal">
     <p class="t-small">© {year} {site.name}. All rights reserved.</p>
-    <LanguageButton up />
+    <div class="footer__side">
+      <div class="footer__social t-nav">
+        {socialLinks.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+      </div>
+      <LanguageButton up />
+    </div>
   </div>
   <p class="t-small footer__credit">
     The 3D iPhone on this site and in our App Store images comes from <a

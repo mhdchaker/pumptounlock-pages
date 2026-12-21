@@ -327,7 +327,8 @@ button {
   color: var(--body);
 }
 .nav__links a:hover,
-.footer__links a:hover {
+.footer__links a:hover,
+.footer__social a:hover {
   color: var(--ink);
 }
 .nav__toggle,
@@ -376,6 +377,15 @@ button {
   align-items: center;
   justify-content: space-between;
   min-height: 38px;
+}
+.footer__side,
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.footer__social {
+  color: var(--body);
 }
 
 /* ---------- Questions ---------- */
@@ -1103,6 +1113,13 @@ main {
     align-items: flex-start;
     gap: 28px;
     min-height: 0;
+  }
+  .footer__side {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .footer__social {
+    gap: 24px;
   }
 
   /* Home: top */
