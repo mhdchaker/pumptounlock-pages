@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="26.25" height="41" viewBox="0 0 26.25 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Goal flag">
+<rect id="Pole" x="1.75" y="3" width="2.5" height="38" rx="1.25" fill="#A0A6B4"/>
+<path id="Pennant" d="M4.25 4.12598C10.25 2.12598 15.25 6.12598 21.25 4.12598C23.25 3.47598 24.75 3.37598 26.25 3.62598V15.126C24.75 14.876 23.25 14.976 21.25 15.626C15.25 17.626 10.25 13.626 4.25 15.626V4.12598Z" fill="#F5A01E"/>
+<circle id="Finial" cx="3" cy="3" r="3" fill="#F0961E"/>
+</g>
+</svg>

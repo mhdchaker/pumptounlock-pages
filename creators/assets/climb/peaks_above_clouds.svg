@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="393" height="170" viewBox="0 0 393 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Peaks above clouds">
+<path id="Vector" d="M0 170V120L40 80L70 104L120 30L170 110L210 70L250 120L300 40L350 100L393 70V170H0Z" fill="url(#paint0_linear_0_1215)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1215" x1="196.5" y1="30" x2="196.5" y2="170" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B9C6F5"/>
+<stop offset="1" stop-color="#D6E2FF" stop-opacity="0.4"/>
+</linearGradient>
+</defs>
+</svg>
